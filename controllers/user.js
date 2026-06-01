@@ -30,6 +30,7 @@ module.exports.registerUser = async (req, res) => {
 };
 
 // Login User
+// Login User
 module.exports.loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -46,9 +47,16 @@ module.exports.loginUser = async (req, res) => {
 
         const token = auth.createAccessToken(user);
 
+        // 📢 CRITICAL FIX: Send both the token AND the user object back to the frontend!
         res.status(200).send({ 
             message: 'Login successful',
-            access: token 
+            token: token, // Changed from 'access' to 'token' to match your frontend
+            user: {
+                id: user._id,
+                username: user.username,
+                email: user.email,
+                isAdmin: user.isAdmin // Here is the magic ticket!
+            }
         });
 
     } catch (error) {
